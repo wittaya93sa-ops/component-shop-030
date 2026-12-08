@@ -1,0 +1,291 @@
+/* src/style.css — สไตล์รวมของร้าน
+   Design Tokens (สัปดาห์ 2): ตั้งค่ากลางของสีและขนาดไว้ที่เดียว แล้วเรียกใช้ด้วย var(--ชื่อ) ทั้งเว็บ */
+:root {
+  --c-primary: #0e6e5e; /* สีหลัก (contrast กับพื้นขาว ≥ 4.5:1) */
+  --c-on-primary: #ffffff;
+  --c-text: #1a2238;
+  --c-muted: #4a5568;
+  --c-bg: #ffffff;
+  --c-surface: #f3f7f6;
+  --c-border: #cfd8d6;
+  --c-focus: #e07b00; /* กรอบโฟกัสสีส้ม เห็นชัดตอนกด Tab */
+  --c-danger: #b42318;
+  --font-base: 18px; /* ฟอนต์ฐาน ≥ 18px สำหรับผู้สูงวัย */
+  --radius: 12px;
+  --shadow: 0 2px 8px rgba(26, 34, 56, 0.08);
+  --tap: 44px; /* ปุ่ม/ลิงก์สูงอย่างน้อย 44px แตะง่าย */
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: var(--font-base);
+}
+
+body {
+  margin: 0;
+  font-family: 'Noto Sans Thai', 'Leelawadee UI', 'Sarabun', Tahoma, system-ui, sans-serif;
+  line-height: 1.6;
+  color: var(--c-text);
+  background: var(--c-bg);
+}
+
+#app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.3;
+}
+
+h1 {
+  font-size: 1.8rem;
+  margin: 1rem 0 0.75rem;
+}
+
+/* หัวข้อที่รับโฟกัสจาก router (afterEach) ไม่ต้องมีกรอบ */
+h1[tabindex='-1']:focus,
+main:focus {
+  outline: none;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: var(--c-primary);
+  text-underline-offset: 3px;
+}
+
+.container {
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+main {
+  flex: 1;
+  padding-bottom: 2rem;
+}
+
+.muted {
+  color: var(--c-muted);
+}
+
+/* ข้อความสำหรับ screen reader เท่านั้น (มองไม่เห็นแต่อ่านออกเสียง) */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- ลิงก์ข้ามไปเนื้อหาหลัก (สัปดาห์ 1) ---------- */
+.skip-link {
+  position: absolute;
+  left: 0.5rem;
+  top: -100px;
+  z-index: 10;
+  background: var(--c-text);
+  color: #fff;
+  padding: 0.6rem 1rem;
+  border-radius: 8px;
+}
+.skip-link:focus {
+  top: 0.5rem;
+}
+
+/* ---------- ส่วนหัว + เมนู ---------- */
+.site-header {
+  background: var(--c-surface);
+  border-bottom: 1px solid var(--c-border);
+}
+.header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-top: 0.6rem;
+  padding-bottom: 0.6rem;
+}
+.brand {
+  margin: 0;
+  font-weight: 700;
+  font-size: 1.15rem;
+}
+.menu {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+}
+.menu a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  padding: 0 0.8rem;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+}
+.menu a:hover {
+  background: #e3ece9;
+}
+/* หน้าที่เปิดอยู่: router-link ใส่คลาสนี้ + aria-current="page" ให้เอง */
+.menu a.router-link-exact-active {
+  background: var(--c-primary);
+  color: var(--c-on-primary);
+}
+.who {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+.who-email {
+  font-size: 0.9rem;
+  color: var(--c-muted);
+  overflow-wrap: anywhere;
+}
+
+/* ข้อความ Realtime */
+.live-msg {
+  margin: 0.5rem auto 0;
+  min-height: 1.6em;
+  font-weight: 600;
+  color: var(--c-primary);
+}
+
+/* ---------- ปุ่ม ---------- */
+.btn,
+.btn-outline,
+.btn-danger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  min-height: var(--tap);
+  min-width: var(--tap);
+  padding: 0.4rem 1rem;
+  border-radius: 10px;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+.btn {
+  background: var(--c-primary);
+  color: var(--c-on-primary);
+  border: 2px solid var(--c-primary);
+}
+.btn:hover {
+  background: #0a5649;
+}
+.btn-outline {
+  background: var(--c-bg);
+  color: var(--c-primary);
+  border: 2px solid var(--c-primary);
+}
+.btn-danger {
+  background: var(--c-bg);
+  color: var(--c-danger);
+  border: 2px solid var(--c-danger);
+}
+.btn-big {
+  font-size: 1.1rem;
+  padding: 0.6rem 1.4rem;
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* กรอบโฟกัสต้องเห็นชัด ห้ามลบทิ้ง (สัปดาห์ 2) */
+:focus-visible {
+  outline: 3px solid var(--c-focus);
+  outline-offset: 2px;
+}
+
+/* ---------- ฟอร์ม ---------- */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  max-width: 28rem;
+}
+.form label {
+  font-weight: 600;
+  margin-top: 0.5rem;
+}
+.form .btn {
+  margin-top: 0.9rem;
+  align-self: flex-start;
+}
+input {
+  font: inherit;
+  min-height: var(--tap);
+  padding: 0.4rem 0.7rem;
+  border: 2px solid var(--c-border);
+  border-radius: 8px;
+  color: var(--c-text);
+  background: var(--c-bg);
+}
+input:focus-visible {
+  border-color: var(--c-focus);
+}
+.error-text {
+  color: var(--c-danger);
+  font-weight: 600;
+  margin: 0.5rem 0 0;
+}
+
+/* ---------- กล่องสถานะ กำลังโหลด / ผิดพลาด ---------- */
+.state {
+  padding: 1rem 0;
+}
+.state-error {
+  color: var(--c-danger);
+}
+
+/* ---------- ส่วนท้าย ---------- */
+.site-footer {
+  background: var(--c-surface);
+  border-top: 1px solid var(--c-border);
+  font-size: 0.9rem;
+  color: var(--c-muted);
+  padding: 0.8rem 0;
+}
+.site-footer p {
+  margin: 0.2rem 0;
+}
+
+/* ---------- ใช้บนมือถือสบาย (สัปดาห์ 14–15) ---------- */
+@media (max-width: 480px) {
+  h1 {
+    font-size: 1.5rem;
+  }
+  .menu {
+    width: 100%;
+  }
+  .menu a {
+    padding: 0 0.6rem;
+  }
+}

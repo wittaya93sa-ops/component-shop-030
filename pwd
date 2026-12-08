@@ -1,0 +1,4 @@
+user.name=wittaya
+user.email=wittaya93sa@gmail.com
+init.defaultbranch=main
+pull.rebase=false

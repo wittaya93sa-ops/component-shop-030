@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300">
+  <defs>
+    <pattern id="d" width="24" height="24" patternUnits="userSpaceOnUse">
+      <rect width="24" height="24" fill="#2b3a8c"/>
+      <path d="M12 2 L22 12 L12 22 L2 12 Z" fill="#e2b13c"/>
+      <path d="M12 8 L16 12 L12 16 L8 12 Z" fill="#c0392b"/>
+    </pattern>
+    <pattern id="s" width="20" height="20" patternUnits="userSpaceOnUse">
+      <rect width="20" height="20" fill="#9b2335"/>
+      <rect y="8" width="20" height="4" fill="#f4d58d"/>
+    </pattern>
+  </defs>
+  <rect width="400" height="300" fill="#eef1f8"/>
+  <ellipse cx="200" cy="262" rx="140" ry="14" fill="#d5dbea"/>
+  <rect x="80" y="196" width="240" height="60" rx="10" fill="url(#s)"/>
+  <rect x="70" y="128" width="260" height="70" rx="10" fill="url(#d)"/>
+  <rect x="96" y="64" width="208" height="66" rx="10" fill="#1f7a68"/>
+  <g fill="#f4d58d"><rect x="96" y="86" width="208" height="6"/><rect x="96" y="104" width="208" height="6"/></g>
+  <path d="M110 58 q 6 -10 12 0 q 6 -10 12 0 q 6 -10 12 0" stroke="#7a4a2a" stroke-width="3" fill="none"/>
+</svg>
